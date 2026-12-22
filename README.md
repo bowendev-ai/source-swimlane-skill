@@ -8,7 +8,7 @@ An open-source **Agent Skill** that turns any coding agent (Antigravity, Claude 
 
 ## Showcase (Generated from `deepseek-harness 0.3.0-rc.4` Real Source)
 
-> Zero hand-drawing. Every step, arrow, and frame below was traced directly from source code and rendered via the bundled `render-svg.mjs` script.
+> Zero hand-drawing. Every step, arrow, and frame below was traced directly from source code and rendered via the bundled `render-svg.mjs` script. Shown in Chinese below to also demonstrate crisp CJK vector rendering (zero garbled glyphs) — the skill automatically matches your prompt language (English, Chinese, etc.).
 
 ### Section E: Tool Execution Pipeline (`loop` / `alt` / `opt` / `par` + Native & PTC)
 ![DeepSeek-Harness 0.3.0 Tool Execution Pipeline](examples/deepseek-harness-runtime-E-tools.png)
