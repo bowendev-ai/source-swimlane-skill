@@ -63,6 +63,7 @@ When a full diagram exceeds ~20 steps (causing extreme aspect ratios like `1:3` 
    - `opt`: For optional/conditional flows (e.g., optional MCP, PTC, recovery, or cache paths).
    - `par`: For concurrent/parallel execution pools.
    - Every frame must close cleanly above the end-state (or `ref`) region and never overlap bottom participants.
+   - **Frame Boundary Clamping**: Step label pills/badges nested inside `loop`, `alt`, `opt`, or `par` frames must stay strictly inside their enclosing frame's left and right borders (clamp or wrap long labels on narrow single-column arrows rather than letting pills protrude outside the frame).
 4. **Lifecycle State Transitions**: When present in source (`Create`, `Start`, `Running`, `Complete`, `Persist`, `Resume`, `Fork`), explicitly reflect them in step labels or state markers.
 
 ---
@@ -73,9 +74,9 @@ When a full diagram exceeds ~20 steps (causing extreme aspect ratios like `1:3` 
 2. **Typography**:
    - Use reliable CJK-capable sans-serif stacks: `"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif`.
    - Maintain comfortable font sizes (participant headers 14–16px bold; step labels 12–13px; badges/notes 11–12px).
-3. **Layout Generosity**:
+3. **Layout Generosity & Renderer Safe Width**:
    - Always prioritize readability over compactness.
-   - Dynamically expand canvas width (`1600–2400px` typical), swimlane spacing, step vertical spacing, and end-state height so no element feels cramped.
+   - Keep logical canvas width at `1600–2000px` (so 2x PNG stays `≤ 4000px`, safely below Chrome/GPU `4096px` texture limits), and dynamically expand vertical height, swimlane spacing, step spacing, and end-state height so no element feels cramped.
 4. **Pure Vector SVG**:
    - Must open cleanly in any modern browser.
    - **Never** embed PNG/JPEG/base64 raster images inside the SVG.
@@ -92,7 +93,7 @@ After rendering `<project>-runtime-flow.png` (and any section PNGs) at 2x scale,
 - [ ] Does every lifeline start below its top participant box and terminate at the top edge of its bottom participant box?
 - [ ] Is the area below bottom participants completely free of lifelines and flow elements (footer only)?
 - [ ] Are all key steps clearly numbered (`① ② ③ ...`) with hover `<title>` source tooltips, cross-swimlane arrows, and return flows?
-- [ ] Are loops and branches properly wrapped in `loop` / `alt` / `opt` / `par` frames that close before the end-state / `ref` region?
+- [ ] Are loops and branches properly wrapped in `loop` / `alt` / `opt` / `par` frames that close before the end-state / `ref` region, with no nested step label pills protruding past frame borders?
 - [ ] Does the bottom strictly follow `Final Return → End States (or ref) → Bottom Participants → Footer`?
 - [ ] Are end states concrete and non-obscuring to lifelines?
 - [ ] Zero text overlaps, zero arrows cutting through text, zero labels obscuring lifelines?
