@@ -1,0 +1,107 @@
+# Source Swimlane Diagram Skill（源码级 UML 泳道图开源技能）
+
+[English](README.md) | 中文
+
+一个面向主流 Coding Agent（Antigravity、Claude Code、Codex、OpenCode、DeepSeek-Harness、Cursor 等）的开源 **Agent Skill**。安装后，只需一句话，即可让 Agent 基于**真实源码**完成端到端运行时分析，并输出**出版级 UML 泳道时序全流程图（支持悬停看源码定位的纯矢量 SVG + 2x 高清 PNG + 可选多页分段图）**。
+
+---
+
+## 效果展示（基于 `deepseek-harness 0.3.0-rc.4` 真实源码自动生成）
+
+> 全程零手绘。下方每一步调用、箭头与组合框均追踪自真实源码，并由内置脚本 `render-svg.mjs` 渲染输出。
+
+### 分段 E：工具调用管道（`loop` / `alt` / `opt` / `par` 嵌套 + Native 并发与 PTC）
+![DeepSeek-Harness 0.3.0 工具调用泳道图](examples/deepseek-harness-runtime-E-tools.png)
+- [点此查看无损交互式 SVG 原图（浏览器悬停编号看源码定位）](examples/deepseek-harness-runtime-E-tools.svg)
+
+### 分段 F：循环收尾、异常恢复与独立结束状态区
+![DeepSeek-Harness 0.3.0 循环收尾与结束状态泳道图](examples/deepseek-harness-runtime-F-completion.png)
+- [点此查看无损交互式 SVG 原图（浏览器悬停编号看源码定位）](examples/deepseek-harness-runtime-F-completion.svg)
+
+---
+
+## 为什么做这个 Skill？
+
+平时让 AI 读源码画架构图，最容易踩 3 个坑：
+1. **看 README 脑补**：不追真实调用链，凭目录名或常见框架经验胡乱虚构模块；
+2. **画质崩坏 / 中文乱码**：用文生图模型直接画中文必乱码，用普通 Mermaid 框图又丑又漏细节；
+3. **排版不规范 / 长图糊成一片**：生命线穿透底部框、文字重叠、组合框未闭合，或者 30 步塞进一张超长图导致手机和 PPT 根本看不清。
+
+`source-swimlane-diagram` 用一套工程化 5 阶段流水线解决上述问题：
+- **源码是唯一真相**：强制区分「已确认 / 高可信推断 / 未确认」，先产出带文件路径与符号名的 `runtime-evidence.md` 源码证据表，并支持通过只读单测/模拟调用复核边界行为。
+- **交互式纯矢量 SVG + 多页分段模式**：在编号节点内嵌 `<title>` 源码路径提示；超过 20 步的复杂项目自动支持按阶段拆分 `01/N`–`N/N` 独立分段泳道图，并以 UML `ref` 衔接栏自然串联。
+- **严格 UML 泳道图硬约束**：顶部固定 `架构分层 → 顶部参与者 → 生命线`，底部固定 `最后返回 → 结束状态 / ref 衔接栏 → 底部参与者 → 页脚`；强制规范同步/异步/返回/异常箭头与 `loop / alt / opt / par` 组合框闭合。
+- **零依赖批量与预览渲染脚本**：内置 `scripts/render-svg.mjs`，支持单文件与目录批量渲染、`--scale` 倍率与 `--max-width` 轻量预览导出，自动按 `resvg` → `rsvg-convert` → 本机 Chrome/Chromium/Edge Headless → `inkscape` → `magick` 回退，完美支持中文字体。
+- **强制视觉自检闭环**：渲染 PNG 后强制 AI 实际打开图片，对照 12 项清单至少执行一次 **Render → Review → Improve** 修图循环。
+
+---
+
+## 快速安装
+
+### 方式一：通用 Skills CLI 一键安装
+```sh
+npx skills add bowendev-ai/source-swimlane-skill
+```
+
+### 方式二：手动放入 Agent 的 Skills 目录
+克隆本仓库后，将 `skills/source-swimlane-diagram` 复制到对应目录即可：
+- **Claude Code**：`~/.claude/skills/source-swimlane-diagram`
+- **Codex / OpenCode / 通用项目目录**：`~/.agents/skills/source-swimlane-diagram` 或 `<项目根目录>/.agents/skills/source-swimlane-diagram`
+- **Antigravity**：`~/.gemini/antigravity/skills/source-swimlane-diagram`
+
+---
+
+## 使用方法
+
+在任意开源项目根目录打开你的 Coding Agent，直接发一句：
+
+> 「使用 `source-swimlane-diagram` 分析当前项目的完整运行流程，输出源码分析文档、证据表、完整 UML 泳道时序全流程图及按阶段拆分的分段图（SVG + 2x PNG）。」
+
+### 渲染脚本常用命令
+```sh
+# 渲染单张 SVG 为 2 倍高清 PNG
+node skills/source-swimlane-diagram/scripts/render-svg.mjs docs/architecture/app-runtime-flow.svg --scale 2
+
+# 批量渲染整个目录的分段 SVG
+node skills/source-swimlane-diagram/scripts/render-svg.mjs docs/architecture/app-runtime-sections --scale 2
+
+# 导出宽度 1600px 的轻量预览 PNG（适合 GitHub README 或防社交平台压缩）
+node skills/source-swimlane-diagram/scripts/render-svg.mjs docs/architecture/app-runtime-flow.svg preview.png --max-width 1600
+```
+
+### 默认产出物（`docs/architecture/`）
+- `<project>-source-analysis.md`：真实核心机制与运行时深度分析报告
+- `<project>-runtime-model.md`：高度抽象的文本调用闭环模型
+- `<project>-runtime-evidence.md`：每一步对应的源码路径、类/函数与可信度证据表
+- `<project>-runtime-flow.svg` / `.png`：完整交互式纯矢量 SVG 与 2x 高清 PNG
+- `<project>-runtime-sections/`：可选的多页分段 UML 泳道图（`01/N`–`N/N`）
+
+---
+
+## 仓库结构
+
+```text
+source-swimlane-skill/
+├── README.md
+├── README.zh.md
+├── LICENSE
+├── examples/
+│   ├── deepseek-harness-runtime-E-tools.png
+│   ├── deepseek-harness-runtime-E-tools.svg
+│   ├── deepseek-harness-runtime-F-completion.png
+│   └── deepseek-harness-runtime-F-completion.svg
+└── skills/
+    └── source-swimlane-diagram/
+        ├── SKILL.md
+        ├── references/
+        │   ├── source-analysis-spec.md
+        │   └── uml-swimlane-spec.md
+        └── scripts/
+            └── render-svg.mjs
+```
+
+---
+
+## 开源协议
+
+MIT © BowenDev
