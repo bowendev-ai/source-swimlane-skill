@@ -19,7 +19,9 @@
 - [点此查看无损交互式 SVG 原图（浏览器悬停编号看源码定位）](examples/deepseek-harness-runtime-F-completion.svg)
 
 <details>
-<summary><strong>点击展开查看分段 A–D（从启动入队到流式推理的完整 6 阶段全套）</strong></summary>
+<summary><strong>点击展开查看 30 步合一全景 SVG 与分段 A–D（完整 6 阶段全套）</strong></summary>
+
+- **完整 30 步合一全景图**：[点此查看无损交互式 SVG 全景原图（`deepseek-harness-runtime-flow.svg`，悬停任意编号看源码定位）](examples/deepseek-harness-runtime-flow.svg)
 
 #### 分段 A：启动与入队（第 01–04 步）
 ![DeepSeek-Harness 0.3.0 启动与入队](examples/deepseek-harness-runtime-A-startup.png)
@@ -103,6 +105,7 @@ source-swimlane-skill/
 ├── README.zh.md
 ├── LICENSE
 ├── examples/
+│   ├── deepseek-harness-runtime-flow.svg
 │   ├── deepseek-harness-runtime-A-startup.png
 │   ├── deepseek-harness-runtime-B-admission.png
 │   ├── deepseek-harness-runtime-C-request.png

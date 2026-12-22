@@ -19,7 +19,9 @@ An open-source **Agent Skill** that turns any coding agent (Antigravity, Claude 
 - [Open lossless interactive SVG (hover step badges for source locations)](examples/deepseek-harness-runtime-F-completion.svg)
 
 <details>
-<summary><strong>Click to expand Sections A–D (complete 6-stage flow from Startup to Streaming)</strong></summary>
+<summary><strong>Click to expand Full Panorama SVG & Sections A–D (complete 6-stage flow)</strong></summary>
+
+- **Full 30-Step Panorama**: [Open complete lossless interactive SVG (`deepseek-harness-runtime-flow.svg`, hover any step badge for source locations)](examples/deepseek-harness-runtime-flow.svg)
 
 #### Section A: Startup & Enqueue (Steps 01–04)
 ![DeepSeek-Harness 0.3.0 Startup & Enqueue](examples/deepseek-harness-runtime-A-startup.png)
@@ -103,6 +105,7 @@ source-swimlane-skill/
 ├── README.zh.md
 ├── LICENSE
 ├── examples/
+│   ├── deepseek-harness-runtime-flow.svg
 │   ├── deepseek-harness-runtime-A-startup.png
 │   ├── deepseek-harness-runtime-B-admission.png
 │   ├── deepseek-harness-runtime-C-request.png
