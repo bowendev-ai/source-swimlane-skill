@@ -15,10 +15,10 @@ Every architectural claim must come from the current repository's actual source 
 If a repository does **not** implement a mechanism (e.g., no MCP, no separate Skill system, no Memory layer, no Sandbox, no database), explicitly record `"Not found in source"` in the analysis document and **do not draw it in the diagram**.
 
 ### Confidence Classification
-Classify every architectural conclusion into three levels:
-1. **Confirmed (`已确认`)**: Direct, explicit evidence in source code (file path + class/function/method).
-2. **High-Confidence Inference (`高可信推断`)**: Proven by call relationships or type contracts across modules without a single explicit declaration.
-3. **Unconfirmed (`未确认`)**: Cannot be proven from the current codebase.
+Classify every architectural conclusion into three levels (localize labels to match the user's prompt language, e.g., `Confirmed / High-Confidence Inference / Unconfirmed` in English, or `已确认 / 高可信推断 / 未确认` in Chinese):
+1. **Confirmed**: Direct, explicit evidence in source code (file path + class/function/method).
+2. **High-Confidence Inference**: Proven by call relationships or type contracts across modules without a single explicit declaration.
+3. **Unconfirmed**: Cannot be proven from the current codebase.
 
 > The final swimlane diagram may **only** include `Confirmed` and necessary `High-Confidence Inference` items.
 
@@ -58,7 +58,7 @@ A markdown table mapping every numbered diagram step to real code:
 
 | Step | Action (Business/Architecture Wording) | Caller | Callee | Source Evidence (`path` + `Class/Function`) | Confidence |
 |---|---|---|---|---|---|
-| ① | ... | ... | ... | `src/entry.ts` (`runMain`) | 已确认 |
-| ② | ... | ... | ... | `src/runtime/loop.ts` (`AgentLoop.turn`) | 已确认 |
+| ① | ... | ... | ... | `src/entry.ts` (`runMain`) | Confirmed |
+| ② | ... | ... | ... | `src/runtime/loop.ts` (`AgentLoop.turn`) | Confirmed |
 
 Prefer **file path + class/function/method name** over volatile line numbers.

@@ -22,8 +22,8 @@ Use this specification during **Phase 3 (SVG Generation)** and **Phase 4 (Visual
    - **Forbidden**: lifelines passing through bottom participant boxes or extending below them.
 5. **Numbered Steps & Business Wording**:
    - Number all key steps sequentially using circled numerals: `①`, `②`, `③`, ... (15–32 steps).
-   - Use clear architectural/business descriptions in the user's language (default Chinese when requested in Chinese). Avoid dumping raw function signatures into diagram labels.
-   - **Interactive Hover Source Tooltips**: Wrap every numbered step badge/label in a `<g>` containing a `<title>` element specifying the verified source location (e.g., `<title>① 初始化请求 — apps/cli/src/bin.ts: runCli()</title>`), so opening the SVG in a browser turns it into an interactive code map.
+   - **Strict Language Matching**: Write all titles, layer names, participants, step descriptions, tooltips, `ref` bars, end states, and footers strictly in the user's prompt language (or explicitly requested language). Avoid dumping raw function signatures into diagram labels.
+   - **Interactive Hover Source Tooltips**: Wrap every numbered step badge/label in a `<g>` containing a `<title>` element specifying the verified source location (e.g., `<title>① Initialize request — apps/cli/src/bin.ts: runCli()</title>`), so opening the SVG in a browser turns it into an interactive code map.
 6. **End States Region**:
    - Positioned strictly **after** the final return arrow (with clear vertical spacing) and **before** the bottom participant boxes.
    - All `loop`, `alt`, `opt`, `par` frames must close cleanly **before** the end-state region.
@@ -40,10 +40,10 @@ Use this specification during **Phase 3 (SVG Generation)** and **Phase 4 (Visual
 ## 2. Chaptered Multi-Page Section Mode (For Complex Flows >20 Steps)
 
 When a full diagram exceeds ~20 steps (causing extreme aspect ratios like `1:3` that become blurry on slides or mobile feeds), generate **chaptered multi-page section diagrams** (`01/N` to `N/N`) alongside the full diagram:
-1. **Header**: Include chapter badge (e.g., `A 启动与入队`), step range (`第 01–04 步`), page counter (`01 / 06`), and analyzed version/commit.
+1. **Header**: Include chapter badge (e.g., `A · Startup & Enqueue`), step range (`Steps 01–04`), page counter (`01 / 06`), and analyzed version/commit—localized to match the output language.
 2. **Self-Contained Frame**: Every section repeats the exact same Architecture Layers, Top Participants, Lifelines, Bottom Participants, and Footer.
 3. **Cross-Page Continuity (`ref` Bar)**:
-   - On every non-final section (`01/N` through `(N-1)/N`), place a clean UML `ref` horizontal bar immediately above the bottom participant boxes stating the exact handoff (e.g., `ref | 后续流程 | 进入 B·步骤准入 | 从第 5 步领取输入`).
+   - On every non-final section (`01/N` through `(N-1)/N`), place a clean UML `ref` horizontal bar immediately above the bottom participant boxes stating the exact handoff (e.g., `ref | Next Phase | Continue to Section B · Step Admission | Resume at Step 5`).
    - On the final section (`N/N`), replace the `ref` bar with the complete **End States** region.
 4. **Slide-Friendly Aspect Ratio**: Keep each section around `16:9` to `4:5` so every single label is crisp without zooming.
 
@@ -97,5 +97,5 @@ After rendering `<project>-runtime-flow.png` (and any section PNGs) at 2x scale,
 - [ ] Does the bottom strictly follow `Final Return → End States (or ref) → Bottom Participants → Footer`?
 - [ ] Are end states concrete and non-obscuring to lifelines?
 - [ ] Zero text overlaps, zero arrows cutting through text, zero labels obscuring lifelines?
-- [ ] Do all CJK characters render cleanly without tofu boxes, clipping, or tiny fonts?
+- [ ] Do all text glyphs (Latin, CJK, etc.) render cleanly in the requested language without tofu boxes, clipping, mixed-language leaks, or tiny fonts?
 - [ ] Are SVG and 2x PNG visually identical and ready for technical sharing / slides?

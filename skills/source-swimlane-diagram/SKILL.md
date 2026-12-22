@@ -15,6 +15,7 @@ Perform a **source-code-level, runtime-level** analysis of the current repositor
 > - Never generate a generic box-and-arrow architecture diagram, component graph, mind map, or plain Mermaid flowchart as the final deliverable.
 > - Never use an AI image generator to draw text-heavy diagrams directly.
 > - Never guess architecture from `README.md`, folder names, or experience with other frameworks. **Source code is the single source of truth.**
+> - **Language Auto-Matching**: Strictly match the user's prompt language (or any explicitly requested output language, e.g., `"in English"` / `"用中文"`) across **all** generated docs, diagram titles, layer names, participants, step labels, hover tooltips, `ref` bars, end states, and footers. Never leak Chinese characters into an English diagram (or vice versa) except when quoting literal source code identifiers.
 
 ---
 
