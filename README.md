@@ -18,6 +18,23 @@ An open-source **Agent Skill** that turns any coding agent (Antigravity, Claude 
 ![DeepSeek-Harness 0.3.0 Loop Completion and End States](examples/deepseek-harness-runtime-F-completion.png)
 - [Open lossless interactive SVG (hover step badges for source locations)](examples/deepseek-harness-runtime-F-completion.svg)
 
+<details>
+<summary><strong>Click to expand Sections A–D (complete 6-stage flow from Startup to Streaming)</strong></summary>
+
+#### Section A: Startup & Enqueue (Steps 01–04)
+![DeepSeek-Harness 0.3.0 Startup & Enqueue](examples/deepseek-harness-runtime-A-startup.png)
+
+#### Section B: Step Admission & Context Assembly (Steps 05–08)
+![DeepSeek-Harness 0.3.0 Step Admission](examples/deepseek-harness-runtime-B-admission.png)
+
+#### Section C: Request Rebuild & History Freeze (Steps 09–12)
+![DeepSeek-Harness 0.3.0 Request Rebuild](examples/deepseek-harness-runtime-C-request.png)
+
+#### Section D: LLM Streaming, Attempts & Retry (Steps 13–16)
+![DeepSeek-Harness 0.3.0 LLM Streaming](examples/deepseek-harness-runtime-D-stream.png)
+
+</details>
+
 ---
 
 ## Why This Skill?
@@ -86,6 +103,10 @@ source-swimlane-skill/
 ├── README.zh.md
 ├── LICENSE
 ├── examples/
+│   ├── deepseek-harness-runtime-A-startup.png
+│   ├── deepseek-harness-runtime-B-admission.png
+│   ├── deepseek-harness-runtime-C-request.png
+│   ├── deepseek-harness-runtime-D-stream.png
 │   ├── deepseek-harness-runtime-E-tools.png
 │   ├── deepseek-harness-runtime-E-tools.svg
 │   ├── deepseek-harness-runtime-F-completion.png

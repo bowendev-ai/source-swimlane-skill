@@ -18,6 +18,23 @@
 ![DeepSeek-Harness 0.3.0 循环收尾与结束状态泳道图](examples/deepseek-harness-runtime-F-completion.png)
 - [点此查看无损交互式 SVG 原图（浏览器悬停编号看源码定位）](examples/deepseek-harness-runtime-F-completion.svg)
 
+<details>
+<summary><strong>点击展开查看分段 A–D（从启动入队到流式推理的完整 6 阶段全套）</strong></summary>
+
+#### 分段 A：启动与入队（第 01–04 步）
+![DeepSeek-Harness 0.3.0 启动与入队](examples/deepseek-harness-runtime-A-startup.png)
+
+#### 分段 B：步骤准入与上下文组装（第 05–08 步）
+![DeepSeek-Harness 0.3.0 步骤准入](examples/deepseek-harness-runtime-B-admission.png)
+
+#### 分段 C：请求重建与历史冻结（第 09–12 步）
+![DeepSeek-Harness 0.3.0 请求重建](examples/deepseek-harness-runtime-C-request.png)
+
+#### 分段 D：流式推理、失败尝试与重试（第 13–16 步）
+![DeepSeek-Harness 0.3.0 流式推理](examples/deepseek-harness-runtime-D-stream.png)
+
+</details>
+
 ---
 
 ## 为什么做这个 Skill？
@@ -86,6 +103,10 @@ source-swimlane-skill/
 ├── README.zh.md
 ├── LICENSE
 ├── examples/
+│   ├── deepseek-harness-runtime-A-startup.png
+│   ├── deepseek-harness-runtime-B-admission.png
+│   ├── deepseek-harness-runtime-C-request.png
+│   ├── deepseek-harness-runtime-D-stream.png
 │   ├── deepseek-harness-runtime-E-tools.png
 │   ├── deepseek-harness-runtime-E-tools.svg
 │   ├── deepseek-harness-runtime-F-completion.png
