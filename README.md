@@ -2,7 +2,10 @@
 
 English | [中文](README.zh.md)
 
-An open-source **Agent Skill** that turns any coding agent (Antigravity, Claude Code, Codex, OpenCode, DeepSeek-Harness, Cursor, etc.) into a source-code-level architecture analyst capable of generating **publication-grade UML Swimlane Sequence Diagrams** (interactive pure-vector SVG with hover source tooltips + 2x high-DPI PNG + optional chaptered multi-page section diagrams).
+An open-source **Agent Skills Suite** (2 modular skills in one repo) that turns any coding agent (Antigravity, Claude Code, Codex, OpenCode, DeepSeek-Harness, Cursor, etc.) into a source-code-level architecture analyst and technical video producer:
+
+1. **`source-swimlane-diagram`**: Trace real source code → output evidence tables + **publication-grade UML Swimlane Sequence Diagrams** (interactive pure-vector SVG with hover source tooltips + 2x high-DPI PNG + optional chaptered multi-page sections).
+2. **`swimlane-to-video`** *(optional)*: Turn any generated swimlane SVG + source analysis into a **crisp, narrated motion-graphics explainer video (MP4, 15s–4min)** via [HyperFrames](https://github.com/heygen-com/hyperframes), local GSAP, neural TTS voiceover, mathematical camera centering, Retina `scale ≤ 1.0` sharpness, and frame-by-frame visual QA.
 
 ---
 
@@ -72,9 +75,15 @@ Clone this repository and copy `skills/source-swimlane-diagram` into your agent'
 
 ## Usage
 
+### 1. Generate Source Analysis & UML Swimlane Diagrams
 Open any repository with your coding agent and ask:
 
 > "Use `source-swimlane-diagram` to trace an end-to-end user request in this repository and generate the analysis docs, evidence table, full UML swimlane sequence diagram, and chaptered section diagrams (SVG + 2x PNG)."
+
+### 2. Turn Any Swimlane SVG into a Narrated Explainer Video (MP4)
+After generating the SVG diagram (requires Node.js 22+, `ffmpeg`, and optional `edge-tts`):
+
+> "Use `swimlane-to-video` to turn `docs/architecture/<project>-runtime-flow.svg` into a 30–60s narrated MP4 walkthrough video with camera highlights, captions, and frame QA."
 
 ### Renderer CLI Examples
 ```sh
@@ -115,13 +124,17 @@ source-swimlane-skill/
 │   ├── deepseek-harness-runtime-F-completion.png
 │   └── deepseek-harness-runtime-F-completion.svg
 └── skills/
-    └── source-swimlane-diagram/
+    ├── source-swimlane-diagram/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── source-analysis-spec.md
+    │   │   └── uml-swimlane-spec.md
+    │   └── scripts/
+    │       └── render-svg.mjs
+    └── swimlane-to-video/
         ├── SKILL.md
-        ├── references/
-        │   ├── source-analysis-spec.md
-        │   └── uml-swimlane-spec.md
-        └── scripts/
-            └── render-svg.mjs
+        └── references/
+            └── video-production-spec.md
 ```
 
 ---

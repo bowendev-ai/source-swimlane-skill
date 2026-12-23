@@ -2,7 +2,10 @@
 
 [English](README.md) | 中文
 
-一个面向主流 Coding Agent（Antigravity、Claude Code、Codex、OpenCode、DeepSeek-Harness、Cursor 等）的开源 **Agent Skill**。安装后，只需一句话，即可让 Agent 基于**真实源码**完成端到端运行时分析，并输出**出版级 UML 泳道时序全流程图（支持悬停看源码定位的纯矢量 SVG + 2x 高清 PNG + 可选多页分段图）**。
+一个面向主流 Coding Agent（Antigravity、Claude Code、Codex、OpenCode、DeepSeek-Harness、Cursor 等）的开源 **一仓双 Skill 套件**，一条流水线打通「源码分析 → 出版级泳道图 → 有声技术短视频」：
+
+1. **`source-swimlane-diagram`**：基于真实源码追踪端到端调用链 → 输出源码证据表 + **出版级 UML 泳道时序图**（支持悬停看源码定位的纯矢量 SVG + 2x 高清 PNG + 可选多页分段图）。
+2. **`swimlane-to-video`** *（按需触发）*：读取生成的泳道 SVG 与源码分析文档 → 基于 [HyperFrames](https://github.com/heygen-com/hyperframes) + 本地 GSAP + 神经语音配音，自动渲染 **15 秒～4 分钟高清晰度有声动态运镜短视频（MP4）**（内置 `scale ≤ 1.0` 清晰度铁律、高亮框数学居中防裁边、聚光灯遮罩、微推防僵帧与抽帧验片闭环）。
 
 ---
 
@@ -72,9 +75,15 @@ npx skills add bowendev-ai/source-swimlane-skill
 
 ## 使用方法
 
+### 1. 生成源码分析文档与 UML 泳道时序图
 在任意开源项目根目录打开你的 Coding Agent，直接发一句：
 
 > 「使用 `source-swimlane-diagram` 分析当前项目的完整运行流程，输出源码分析文档、证据表、完整 UML 泳道时序全流程图及按阶段拆分的分段图（SVG + 2x PNG）。」
+
+### 2. 将泳道 SVG 一键转为有声动态解说短视频（MP4）
+生成 SVG 泳道图后（需本机 Node.js 22+、`ffmpeg` 及可选 `edge-tts`），直接发一句：
+
+> 「使用 `swimlane-to-video` 把刚才生成的泳道 SVG 做成一条 30～60 秒的竖屏有声技术解说短视频（MP4），带镜头高亮、字幕与抽帧验片。」
 
 ### 渲染脚本常用命令
 ```sh
@@ -115,13 +124,17 @@ source-swimlane-skill/
 │   ├── deepseek-harness-runtime-F-completion.png
 │   └── deepseek-harness-runtime-F-completion.svg
 └── skills/
-    └── source-swimlane-diagram/
+    ├── source-swimlane-diagram/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── source-analysis-spec.md
+    │   │   └── uml-swimlane-spec.md
+    │   └── scripts/
+    │       └── render-svg.mjs
+    └── swimlane-to-video/
         ├── SKILL.md
-        ├── references/
-        │   ├── source-analysis-spec.md
-        │   └── uml-swimlane-spec.md
-        └── scripts/
-            └── render-svg.mjs
+        └── references/
+            └── video-production-spec.md
 ```
 
 ---
