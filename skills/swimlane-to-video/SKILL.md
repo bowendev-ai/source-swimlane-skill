@@ -30,10 +30,10 @@ Read `references/video-production-spec.md` before writing HTML/GSAP code. It def
    - **Short vertical (`1080×1440` 3:4 or `1080×1920` 9:16, 20–40s)**: Focus on 1 chapter SVG and 3 core engineering highlights (ideal for Xiaohongshu / Douyin / Reels / Shorts).
    - **Medium walkthrough (`1080×1440` or `1920×1080`, 60–90s)**: Walk through 4–6 key stages across 1–2 SVGs.
    - **Deep dive (`1920×1080` 16:9, 2–4 min)**: Sequence multiple chapter SVGs (`A`–`F`) into a full YouTube / Bilibili technical breakdown.
-4. Draft crisp, jargon-accurate narration segments (no platform-risk engagement-bait phrases) paired with exact SVG bounding boxes (`left, top, width, height` in native SVG coordinates) for each highlight shot.
+4. Draft clear, concrete, jargon-accurate narration segments (following the **Clarity-First Scripting Rules** in `references/video-production-spec.md`: state subject + problem in the first 3s, give an overview roadmap before zooming in, use real concrete examples instead of abstract `A/B` placeholders, keep captions to concise 6–10 character/word keywords, and avoid engagement-bait phrases) paired with exact SVG bounding boxes (`left, top, width, height` in native SVG coordinates) for each highlight shot.
 
 ### Phase 2: Generate Voiceover & Measure Exact Durations
-1. Generate per-shot voiceover audio clips (`assets/audio/v0.mp3`, `v1.mp3`, ...) using a neural TTS engine (e.g., `edge-tts` with `zh-CN-YunxiNeural` for Chinese or `en-US-AndrewNeural` for English, rate `+8%`–`+10%`), or use user-supplied recordings.
+1. Generate per-shot voiceover audio clips (`assets/audio/v0.mp3`, `v1.mp3`, ...) using a neural TTS engine at a **clear, unhurried technical pace** (e.g., `edge-tts` with `zh-CN-YunxiNeural` for Chinese or `en-US-AndrewNeural` for English, rate `+0%` to `+3%`—never rush dense technical narration), leaving `0.3–0.4s` breathing pauses between shot transitions.
 2. Measure every clip's exact duration with `ffprobe`:
    ```sh
    ffprobe -v error -show_entries format=duration -of csv=p=0 assets/audio/v0.mp3
